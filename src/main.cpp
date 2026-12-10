@@ -158,3 +158,18 @@ void loop()
 
 	timer.sleep();
 }
+
+/*
+30 MOTOR_1_DIR
+28 MOTOR_1_PWM
+31 MOTOR_2_DIR
+29 MOTOR_2_PWM
+
+ 2 ENC_1_A
+ 3 ENC_1_B
+ 4 ENC_2_A
+ 5 ENC_2_B
+
+0 UART_RX_1
+1 UART_TX_1
+*/
