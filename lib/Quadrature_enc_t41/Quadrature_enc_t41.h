@@ -1,15 +1,15 @@
-#ifndef QUADRATURE_ENC
-#define QUADRATURE_ENC
+#ifndef QUADRATURE_ENC_T41_H
+#define QUADRATURE_ENC_T41_H
 
 #include <stdint.h>
 #include <Arduino.h>
 #include <QuadEncoder.h>
 
 template <typename T>
-class Quadrature_enc
+class Quadrature_enc_t41
 {
 public:
-    Quadrature_enc(uint8_t enc_ch, uint8_t pinA, uint8_t pinB);
+    Quadrature_enc_t41(uint8_t enc_ch, uint8_t pinA, uint8_t pinB);
 
     void config(uint64_t cprOutput, bool reverse);
 
@@ -45,6 +45,6 @@ private:
     uint64_t m_timePrev = 0;
 };
 
-#include "Quadrature_enc.tpp"
+#include "Quadrature_enc_t41.tpp"
 
-#endif // QUADRATURE_ENC
+#endif // QUADRATURE_ENC_T41_H

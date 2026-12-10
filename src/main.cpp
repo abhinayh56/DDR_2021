@@ -6,7 +6,7 @@
 #include "Timer_utils.h"
 #include "Com_uart.h"
 #include "Cytron_MDD10A.h"
-#include "Quadrature_enc.h"
+#include "Quadrature_enc_t41.h"
 #include "LPF_1.h"
 #include "PID_P.h"
 #include "Wheel_odom.h"
@@ -16,8 +16,8 @@
 Com_uart<SERIAL_UART_T> comUart;
 Timer_utils<float> timer(MAIN_LOOP_FREQ);
 Cytron_MDD10A<float> motorDriver;
-Quadrature_enc<float> encoder_1(ENC_1_CHANNEL, ENC_1_PIN_A, ENC_1_PIN_B);
-Quadrature_enc<float> encoder_2(ENC_2_CHANNEL, ENC_2_PIN_A, ENC_2_PIN_B);
+Quadrature_enc_t41<float> encoder_1(ENC_1_CHANNEL, ENC_1_PIN_A, ENC_1_PIN_B);
+Quadrature_enc_t41<float> encoder_2(ENC_2_CHANNEL, ENC_2_PIN_A, ENC_2_PIN_B);
 
 LPF_1<float> lpfSpeedWheel_1;
 LPF_1<float> lpfSpeedWheel_2;

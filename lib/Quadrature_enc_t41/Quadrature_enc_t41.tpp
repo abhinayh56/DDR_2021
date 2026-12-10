@@ -1,19 +1,19 @@
-#include "Quadrature_enc.h"
+#include "Quadrature_enc_t41.h"
 
 template <typename T>
-Quadrature_enc<T>::Quadrature_enc(uint8_t enc_ch, uint8_t pinA, uint8_t pinB) : m_enc_ch(enc_ch), m_pinA(pinA), m_pinB(pinB), m_encoder(enc_ch, pinA, pinB)
+Quadrature_enc_t41<T>::Quadrature_enc_t41(uint8_t enc_ch, uint8_t pinA, uint8_t pinB) : m_enc_ch(enc_ch), m_pinA(pinA), m_pinB(pinB), m_encoder(enc_ch, pinA, pinB)
 {
 }
 
 template <typename T>
-void Quadrature_enc<T>::config(uint64_t cprOutput, bool reverse)
+void Quadrature_enc_t41<T>::config(uint64_t cprOutput, bool reverse)
 {
     m_cprOutput = cprOutput;
     m_reverse = reverse;
 }
 
 template <typename T>
-void Quadrature_enc<T>::init()
+void Quadrature_enc_t41<T>::init()
 {
     m_encoder.setInitConfig();
     m_encoder.init();
@@ -23,7 +23,7 @@ void Quadrature_enc<T>::init()
 }
 
 template <typename T>
-void Quadrature_enc<T>::update()
+void Quadrature_enc_t41<T>::update()
 {
     m_count = m_encoder.read() * (m_reverse ? -1 : 1);
 
@@ -41,19 +41,19 @@ void Quadrature_enc<T>::update()
 }
 
 template <typename T>
-int64_t Quadrature_enc<T>::getCount()
+int64_t Quadrature_enc_t41<T>::getCount()
 {
     return m_count;
 }
 
 template <typename T>
-T Quadrature_enc<T>::getAngle()
+T Quadrature_enc_t41<T>::getAngle()
 {
     return m_angle;
 }
 
 template <typename T>
-T Quadrature_enc<T>::getAngularSpeed()
+T Quadrature_enc_t41<T>::getAngularSpeed()
 {
     return m_angularSpeed;
 }
