@@ -3,18 +3,17 @@
 
 #include <stdint.h>
 #include <Arduino.h>
+#include <QuadEncoder.h>
 
 template <typename T>
 class Quadrature_enc
 {
 public:
-    Quadrature_enc();
+    Quadrature_enc(uint8_t enc_ch, uint8_t pinA, uint8_t pinB);
 
-    void config(uint64_t cprOutput, int pinA, int pinB, void (*isrHandler)(void), bool reverse);
+    void config(uint64_t cprOutput, bool reverse);
 
     void init();
-
-    void isrFunction();
 
     void update();
 
@@ -25,20 +24,20 @@ public:
     T getAngularSpeed();
 
 private:
-    uint64_t m_cprOutput;
+    uint8_t m_enc_ch;
     uint8_t m_pinA;
     uint8_t m_pinB;
+    QuadEncoder m_encoder;
+
+    uint64_t m_cprOutput;
     bool m_reverse;
-    void (*m_isrHandler)(void);
 
     volatile int64_t m_count = 0;
     volatile int a = false;
     volatile int a_prev = false;
     volatile int b = false;
     volatile int b_prev = false;
-
-    int64_t m_count_temp = 0;
-
+    
     T m_angle = 0;
     T m_anglePrev = 0;
     T m_angularSpeed = 0;

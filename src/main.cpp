@@ -16,8 +16,8 @@
 Com_uart<SERIAL_UART_T> comUart;
 Timer_utils<float> timer(MAIN_LOOP_FREQ);
 Cytron_MDD10A<float> motorDriver;
-Quadrature_enc<float> encoder_1;
-Quadrature_enc<float> encoder_2;
+Quadrature_enc<float> encoder_1(ENC_1_CHANNEL, ENC_1_PIN_A, ENC_1_PIN_B);
+Quadrature_enc<float> encoder_2(ENC_2_CHANNEL, ENC_2_PIN_A, ENC_2_PIN_B);
 
 LPF_1<float> lpfSpeedWheel_1;
 LPF_1<float> lpfSpeedWheel_2;
@@ -80,8 +80,8 @@ void setup()
 	motorDriver.enableMotor1();
 	motorDriver.enableMotor2();
 
-	encoder_1.config(MOT_SHAFT_CPR, ENC_1_PIN_A, ENC_1_PIN_B, []() { encoder_1.isrFunction(); }, ENC_1_REVERSE);
-	encoder_2.config(MOT_SHAFT_CPR, ENC_2_PIN_A, ENC_2_PIN_B, []() { encoder_2.isrFunction(); }, ENC_2_REVERSE);
+	encoder_1.config(MOT_SHAFT_CPR, ENC_1_REVERSE);
+	encoder_2.config(MOT_SHAFT_CPR, ENC_2_REVERSE);
 
 	encoder_1.init();
 	encoder_2.init();

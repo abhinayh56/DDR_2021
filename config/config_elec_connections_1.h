@@ -9,10 +9,12 @@
 #define MOTOR_2_PIN_PWM 29
 #define MOTOR_2_REVERSE false
 
+#define ENC_1_CHANNEL   1
 #define ENC_1_PIN_A     2
 #define ENC_1_PIN_B     3
 #define ENC_1_REVERSE   false
 
+#define ENC_2_CHANNEL   2
 #define ENC_2_PIN_A     4
 #define ENC_2_PIN_B     5
 #define ENC_2_REVERSE   false
