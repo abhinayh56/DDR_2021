@@ -49,4 +49,4 @@ public:
 
 #include "Math_functions.tpp"
 
-#endif
+#endif // BASIC_FUNCTIONS_H

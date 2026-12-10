@@ -1,5 +1,5 @@
-#ifndef FILTER_LPF_1
-#define FILTER_LPF_1
+#ifndef FILTER_LPF_1_H
+#define FILTER_LPF_1_H
 
 template <typename T>
 class LPF_1
@@ -45,4 +45,4 @@ private:
 
 #include "LPF_1.tpp"
 
-#endif // FILTER_LPF_1
+#endif // FILTER_LPF_1_H

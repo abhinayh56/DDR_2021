@@ -10,4 +10,4 @@
 
 #define const_env_g  9.81
 
-#endif
+#endif // CONSTANTS_H

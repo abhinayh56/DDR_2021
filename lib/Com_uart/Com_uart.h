@@ -87,4 +87,4 @@ private:
 
 #include "Com_uart.tpp"
 
-#endif
+#endif // COM_UART_H

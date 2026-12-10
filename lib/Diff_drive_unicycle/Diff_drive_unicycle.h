@@ -1,5 +1,5 @@
-#ifndef DIFF_DRIVE_UNICYCLE
-#define DIFF_DRIVE_UNICYCLE
+#ifndef DIFF_DRIVE_UNICYCLE_H
+#define DIFF_DRIVE_UNICYCLE_H
 
 #include "Math_functions.h"
 
@@ -37,4 +37,4 @@ private:
 
 #include "Diff_drive_unicycle.tpp"
 
-#endif
+#endif // DIFF_DRIVE_UNICYCLE_H

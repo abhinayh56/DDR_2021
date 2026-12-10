@@ -1,5 +1,5 @@
-#ifndef TIMER_UTILS
-#define TIMER_UTILS
+#ifndef TIMER_UTILS_H
+#define TIMER_UTILS_H
 
 #include <Arduino.h>
 
@@ -27,4 +27,4 @@ private:
 
 #include "Timer_utils.tpp"
 
-#endif
+#endif // TIMER_UTILS_H
